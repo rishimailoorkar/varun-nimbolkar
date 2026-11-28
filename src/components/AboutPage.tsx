@@ -133,8 +133,9 @@ export function AboutPage() {
     const update = () => {
       frame = 0;
       const rect = stage.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) return;
       const progress = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)));
-      const shift = (progress - 0.5) * 80;
+      const shift = (progress - 0.5) * 40;
       stage.style.setProperty('--hero-shift', `${shift.toFixed(1)}px`);
     };
 
@@ -166,6 +167,7 @@ export function AboutPage() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       observer.disconnect();
+      stage.style.removeProperty('--hero-shift');
     };
   }, []);
 
