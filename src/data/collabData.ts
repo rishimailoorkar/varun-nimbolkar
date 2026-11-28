@@ -74,16 +74,33 @@ export const SELECTED_COLLABORATIONS: CollabProject[] = [
   },
 ];
 
-export const BRAND_COLLABORATION: BrandCollab = {
-  id: 'khaddar-ind',
-  category: 'Brand Collaboration',
-  title: 'Khaddar Ind',
-  subtitle: 'A Varun Nimbolkar Edit',
-  brand: 'Artists & Allies',
-  description:
-    'A conscious brand collaboration celebrating creators who honor tradition while shaping contemporary narratives. Varun’s distinctive musical practice weaves Indian classical foundations with modern acoustic-electronic exploration, storytelling, and cultural dialogue.',
-  artwork: '/images/collab/khaddar-edit-square.webp',
-  artworkAlt: 'Khaddar Ind — A Varun Nimbolkar Edit campaign photography',
-  primaryUrl: 'https://khaddar.shop/community2',
-  primaryLabel: 'Explore Collaboration',
-};
+export const BRAND_COLLABORATIONS: BrandCollab[] = [
+  {
+    id: 'khaddar-ind',
+    category: 'Brand Collaboration',
+    title: 'Khaddar Ind',
+    subtitle: 'A Varun Nimbolkar Edit',
+    brand: 'Artists & Allies',
+    description:
+      'A conscious brand collaboration celebrating creators who honor tradition while shaping contemporary narratives. Varun’s distinctive musical practice weaves Indian classical foundations with modern acoustic-electronic exploration, storytelling, and cultural dialogue.',
+    artwork: '/images/collab/khaddar-edit-square.webp',
+    artworkAlt: 'Khaddar Ind — A Varun Nimbolkar Edit campaign photography',
+    primaryUrl: 'https://khaddar.shop/community2',
+    primaryLabel: 'Explore Collaboration',
+  },
+  {
+    id: 'suta-amrita',
+    category: 'Brand Collaboration',
+    title: 'Amrita — Music Video',
+    subtitle: 'Apparel Partner · 2025',
+    brand: 'Suta',
+    description:
+      'Released in 2025, the music video for Amrita features Suta as its apparel partner, bringing its distinctive aesthetic to the visual presentation.',
+    artwork: '/images/collab/amrita-suta.webp',
+    artworkAlt: 'Amrita — Music Video featuring Suta as apparel partner',
+    primaryUrl: 'https://youtu.be/BSdDb9P1vn8?si=bwduaHBUPKbFyQj1',
+    primaryLabel: 'Watch Music Video',
+  },
+];
+
+export const BRAND_COLLABORATION: BrandCollab = BRAND_COLLABORATIONS[0];

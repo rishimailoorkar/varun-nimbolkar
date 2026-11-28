@@ -46,7 +46,7 @@ const TOUR_HIGHLIGHTS: TourHighlight[] = [
     eventName: 'The Nehru Centre',
     venue: 'Cultural Wing of the High Commission of India',
     location: 'London, United Kingdom',
-    date: 'May 2026',
+    date: '2026',
     description:
       'A 90-minute headline solo performance exploring Indian classical ragas in dialogue with contemporary ambient looping, guitar pedals, and original electronica.',
     image: '/images/about/tours/01-nehru-centre.webp',
@@ -94,7 +94,7 @@ const TOUR_HIGHLIGHTS: TourHighlight[] = [
     eventName: 'Magnetic Music at ZLB',
     venue: 'ZLB, The Leela Palace',
     location: 'Bengaluru, India',
-    date: 'Season 04',
+    date: '2025',
     description:
       'Featured on the curated series lineup alongside Indian Ocean and Rajasthani Roots, delivering an electric, intimate ensemble performance.',
     image: '/images/about/tours/05-magnetic-music.webp',
@@ -106,6 +106,7 @@ const TOUR_HIGHLIGHTS: TourHighlight[] = [
     eventName: 'India Touring Highlights',
     venue: 'Concert Halls & Curated Listening Rooms',
     location: 'Bengaluru · Mumbai · Goa · Pune',
+    date: '2025',
     description:
       'Extensive national touring across six cities, presenting both intimate Solo Sets with live looping and high-energy ensemble shows with The Sitara Devi Project.',
     image: '/images/about/tours/06-india-tour.webp',

@@ -3,7 +3,7 @@ import { Navbar } from './Navbar';
 import { ContactCTA } from './ContactCTA';
 import { SiteFooter } from './SiteFooter';
 import { ArrowUpRight } from './Icons';
-import { SELECTED_COLLABORATIONS, BRAND_COLLABORATION } from '../data/collabData';
+import { SELECTED_COLLABORATIONS, BRAND_COLLABORATIONS } from '../data/collabData';
 import '../collab.css';
 
 export function CollabPage() {
@@ -192,44 +192,48 @@ export function CollabPage() {
 
           {/* SECTION 03 — BRAND COLLABORATION FEATURE */}
           <section className="collab-brand-feature-section" aria-labelledby="brand-collab-heading">
-            <hr className="collab-section-divider" aria-hidden="true" />
-            <span className="collab-kicker">{BRAND_COLLABORATION.category}</span>
-            <div className="collab-featured-grid">
-              <a
-                href={BRAND_COLLABORATION.primaryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="collab-artwork-link"
-                aria-label={`Explore ${BRAND_COLLABORATION.title} — ${BRAND_COLLABORATION.subtitle} on Khaddar Ind (opens in a new tab)`}
-              >
-                <img
-                  src={BRAND_COLLABORATION.artwork}
-                  alt={BRAND_COLLABORATION.artworkAlt}
-                  className="collab-featured-artwork"
-                  width={600}
-                  height={600}
-                  loading="lazy"
-                />
-              </a>
+            {BRAND_COLLABORATIONS.map((collab, idx) => (
+              <div key={collab.id} style={idx > 0 ? { marginTop: 'clamp(56px, 7vw, 96px)' } : undefined}>
+                <hr className="collab-section-divider" aria-hidden="true" />
+                <span className="collab-kicker">{collab.category}</span>
+                <div className="collab-featured-grid">
+                  <a
+                    href={collab.primaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="collab-artwork-link"
+                    aria-label={`Explore ${collab.title} — ${collab.subtitle} on ${collab.brand} (opens in a new tab)`}
+                  >
+                    <img
+                      src={collab.artwork}
+                      alt={collab.artworkAlt}
+                      className="collab-featured-artwork"
+                      width={600}
+                      height={600}
+                      loading="lazy"
+                    />
+                  </a>
 
-              <div className="collab-featured-info">
-                <span className="collab-card-kicker">{BRAND_COLLABORATION.brand}</span>
-                <h2 id="brand-collab-heading" className="collab-featured-title">
-                  {BRAND_COLLABORATION.title}
-                </h2>
-                <p className="collab-card-subtitle">{BRAND_COLLABORATION.subtitle}</p>
-                <p className="collab-featured-desc">{BRAND_COLLABORATION.description}</p>
-                <a
-                  href={BRAND_COLLABORATION.primaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="collab-link"
-                >
-                  <span>{BRAND_COLLABORATION.primaryLabel}</span>
-                  <ArrowUpRight width={14} height={14} aria-hidden="true" />
-                </a>
+                  <div className="collab-featured-info">
+                    <span className="collab-card-kicker">{collab.brand}</span>
+                    <h2 id={idx === 0 ? "brand-collab-heading" : undefined} className="collab-featured-title">
+                      {collab.title}
+                    </h2>
+                    <p className="collab-card-subtitle">{collab.subtitle}</p>
+                    <p className="collab-featured-desc">{collab.description}</p>
+                    <a
+                      href={collab.primaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="collab-link"
+                    >
+                      <span>{collab.primaryLabel}</span>
+                      <ArrowUpRight width={14} height={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
           </section>
         </div>
       </main>
