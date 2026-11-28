@@ -192,7 +192,7 @@ export function HomeSections() {
           <p data-parallax="0.035">Records that wander between sitar-driven melody, electronic atmospheres, blues and everything in between.</p>
           <a className="home-music-button" href="/music">Enter Music Room <Play width={18} height={18} aria-hidden="true" /></a>
         </div>
-        <div id="release-grid" className="home-albums">{releases.slice(firstRelease, firstRelease + 4).map(release => <article className="home-album" key={release.title} data-parallax="0.04">
+        <div id="release-grid" className="home-albums">{releases.slice(firstRelease, firstRelease + 4).map((release, index) => <article className="home-album" key={release.title} data-parallax="0.04" data-parallax-layer data-parallax-speed={index % 2 ? '0.032' : '0.042'} data-parallax-max="12">
           <img src={release.image} width="408" height="406" loading="lazy" alt={`${release.title} cover artwork`} />
           <div className="home-album-caption"><div><h3>{release.title}</h3><p>{release.detail}</p></div><a href={release.href} target="_blank" rel="noopener noreferrer" aria-label={`Find ${release.title} on Spotify`}><Play width={17} height={17} aria-hidden="true" /></a></div>
         </article>)}</div>

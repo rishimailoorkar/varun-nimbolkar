@@ -12,9 +12,11 @@ const SIZES = '(max-width: 540px) 92vw, (max-width: 900px) 46vw, (max-width: 128
 
 function Thumbnail({
   photo,
+  index,
   onOpen,
 }: {
   photo: Photo;
+  index: number;
   onOpen: () => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -45,6 +47,9 @@ function Thumbnail({
       style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
       onClick={onOpen}
       aria-label={`Open photograph: ${photo.alt}`}
+      data-parallax-layer
+      data-parallax-speed={index % 3 === 0 ? '0.045' : index % 3 === 1 ? '0.032' : '0.024'}
+      data-parallax-max="11"
     >
       {inView && (
         <img
@@ -335,6 +340,7 @@ export function GalleryPage() {
               <Thumbnail
                 key={photo.id}
                 photo={photo}
+                index={index}
                 onOpen={() => setSelected(index)}
               />
             ))}

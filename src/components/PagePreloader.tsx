@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { ParallaxController } from './ParallaxController';
 
 export function PagePreloader({ children, music = false }: { children: ReactNode; music?: boolean }) {
   const [loading, setLoading] = useState(true);
@@ -46,5 +47,6 @@ export function PagePreloader({ children, music = false }: { children: ReactNode
       </div>
     </div>}
     <div inert={loading} aria-hidden={loading || undefined}>{children}</div>
+    <ParallaxController />
   </>;
 }

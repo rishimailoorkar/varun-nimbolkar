@@ -53,7 +53,7 @@ export function PressPage() {
 
         {/* SECTION C — MAIN PERFORMANCE IMAGE */}
         <section className="press-performance-image-section" aria-label="Performance photograph">
-          <div className="press-performance-image-wrap">
+          <div className="press-performance-image-wrap" data-parallax-layer data-parallax-speed="0.05" data-parallax-max="24">
             <img
               src="/images/DSC00337.JPEG"
               alt="Varun Nimbolkar seated cross-legged on a stage playing electric sitar"

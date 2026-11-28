@@ -488,6 +488,24 @@
 /* The portrait stays fixed inside its crop to avoid scroll-linked layout jitter. */
 .home-about-image-wrap img{scale:1.12;translate:0 var(--portrait-shift,0px);will-change:translate}
 @media(prefers-reduced-motion:reduce){.home-about-image-wrap img{scale:none;translate:none;will-change:auto}}
+
+/* Shared image-depth system. Motion is applied only inside cropped media, never to copy or controls. */
+.home-album[data-parallax-layer] > img,
+.about-bio-media[data-parallax-layer] > img,
+.about-tour-media[data-parallax-layer] > img,
+.press-performance-image-wrap[data-parallax-layer] > img,
+.collab-performance-image-wrap[data-parallax-layer] > img,
+.collab-card-artwork-wrap[data-parallax-layer] img,
+.booking-aside[data-parallax-layer] > img,
+.gallery-tile[data-parallax-layer] > img{
+  translate:0 var(--parallax-shift,0px);
+  scale:1.055;
+  will-change:translate;
+}
+.about-bio-media[data-parallax-layer]{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  [data-parallax-layer] > img,[data-parallax-layer] img{translate:none!important;scale:none!important;will-change:auto!important}
+}
 /* Vinyl loading experience, exclusive to the music route. */
 .music-preloader{z-index:100;background:#faf8f5;color:#191919;gap:0;padding:32px 20px;letter-spacing:normal;animation:loader-arrive .3s ease both}
 .loader-record{position:relative;flex:none;width:min(34vh,48vw,290px);aspect-ratio:1;border-radius:50%;border:3px solid #282828;box-shadow:0 22px 35px #211a1738;background:repeating-radial-gradient(circle,#111 0px,#111 1px,#272727 2px,#151515 3px);animation:record-turn 6s linear infinite}

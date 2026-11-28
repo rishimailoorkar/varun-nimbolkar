@@ -57,7 +57,7 @@ export function CollabPage() {
 
         {/* SECTION C — PERFORMANCE IMAGE */}
         <section className="collab-performance-image-section" aria-label="Performance photograph">
-          <div className="collab-performance-image-wrap">
+          <div className="collab-performance-image-wrap" data-parallax-layer data-parallax-speed="0.05" data-parallax-max="24">
             <img
               src="/images/collab/collab-performance.webp"
               alt="Varun Nimbolkar performing live with band ensemble under overhead neon waves"
@@ -78,7 +78,7 @@ export function CollabPage() {
               <div className="collab-column">
                 {col1Projects.map((project) => (
                   <article key={project.id} className="collab-card">
-                    <div className="collab-card-artwork-wrap">
+                    <div className="collab-card-artwork-wrap" data-parallax-layer data-parallax-speed="0.035" data-parallax-max="12">
                       <a
                         href={project.streamUrl}
                         target="_blank"
@@ -135,7 +135,7 @@ export function CollabPage() {
               <div className="collab-column collab-column--offset">
                 {col2Projects.map((project) => (
                   <article key={project.id} className="collab-card">
-                    <div className="collab-card-artwork-wrap">
+                    <div className="collab-card-artwork-wrap" data-parallax-layer data-parallax-speed="0.04" data-parallax-max="12">
                       <a
                         href={project.streamUrl}
                         target="_blank"

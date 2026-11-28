@@ -198,7 +198,7 @@ export function AboutPage() {
         {/* 2B. BIOGRAPHY SECTION */}
         <section className="about-bio" id="biography" aria-labelledby="about-bio-heading">
           <div className="about-bio-inner">
-            <div className="about-bio-media">
+            <div className="about-bio-media" data-parallax-layer data-parallax-speed="0.038" data-parallax-max="16">
               <img
                 src="/images/about/bio-varun.webp"
                 alt="Varun Nimbolkar playing sitar indoors"
@@ -283,7 +283,7 @@ export function AboutPage() {
                     className={`about-tour-item ${isReversed ? 'about-tour-item--reversed' : ''}`}
                     aria-labelledby={`tour-heading-${item.id}`}
                   >
-                    <div className="about-tour-media">
+                    <div className="about-tour-media" data-parallax-layer data-parallax-speed={idx % 2 ? '0.03' : '0.045'} data-parallax-max="14">
                       <img
                         src={item.image}
                         alt={item.imageAlt}
