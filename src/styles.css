@@ -97,9 +97,10 @@
 /* Shared contact invitation above the footer. */
 .contact-cta-section{padding:clamp(36px,4vw,70px) 4% clamp(46px,5vw,85px);background:#080808;color:#fff}
 .contact-cta-section--light{background:#fff}
-.contact-cta-panel{position:relative;isolation:isolate;display:flex;justify-content:flex-end;aspect-ratio:1565 / 735;min-height:550px;padding:9.5% 8.2%;overflow:hidden;border-radius:clamp(42px,5vw,90px);background:#1a0502 url('/images/CTA-Background.webp') center / cover no-repeat}
-.contact-cta-panel::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,transparent 42%,#0800001a 60%,#0800008c 100%);pointer-events:none}
-.contact-cta-intro{position:relative;z-index:1;display:flex;flex:0 1 30%;min-width:340px;flex-direction:column;align-items:flex-start}
+.contact-cta-panel{position:relative;isolation:isolate;display:flex;justify-content:flex-end;aspect-ratio:1565 / 735;min-height:550px;padding:9.5% 8.2%;overflow:hidden;border-radius:clamp(42px,5vw,90px);background:#1a0502}
+.contact-cta-panel::before{content:'';position:absolute;inset:-12px;z-index:0;background:url('/images/CTA-Background.webp') center / cover no-repeat;transform:translate3d(0,var(--cta-shift,0px),0);will-change:transform;pointer-events:none}
+.contact-cta-panel::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 42%,#0800001a 60%,#0800008c 100%);pointer-events:none}
+.contact-cta-intro{position:relative;z-index:2;display:flex;flex:0 1 30%;min-width:340px;flex-direction:column;align-items:flex-start}
 .contact-cta-intro h2{margin:0;font:400 clamp(39px,3.35vw,56px)/1.15 Tinos,serif;letter-spacing:-.025em}
 .contact-cta-intro h2 em{color:#f5ca70;font-weight:400}
 .contact-cta-book{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin-top:34px;padding:14px 30px;border-radius:999px;background:#fff;color:#111;font-size:clamp(14px,1.1vw,18px);font-weight:500;letter-spacing:.1em;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
@@ -110,19 +111,22 @@
 .contact-cta-socials a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .contact-cta-socials img{display:block;width:49px;height:49px}
 @media(max-width:900px){
-  .contact-cta-panel{min-height:690px;aspect-ratio:auto;padding:48px 6% 52px;background-position:31% center}
+  .contact-cta-panel{min-height:690px;aspect-ratio:auto;padding:48px 6% 52px}
+  .contact-cta-panel::before{background-position:31% center}
   .contact-cta-panel::after{background:linear-gradient(180deg,#0800002b 0%,#08000024 42%,#080000d9 100%)}
   .contact-cta-intro{flex:1 1 auto;min-width:0;max-width:540px;justify-content:flex-end}
   .contact-cta-socials{margin-top:38px;padding-top:0}
 }
 @media(max-width:600px){
   .contact-cta-section{padding:32px 4% 42px}
-  .contact-cta-panel{min-height:720px;padding:39px 24px 44px;border-radius:38px;background-position:29% center}
+  .contact-cta-panel{min-height:720px;padding:39px 24px 44px;border-radius:38px}
+  .contact-cta-panel::before{background-position:29% center}
   .contact-cta-intro h2{font-size:clamp(30px,8vw,43px)}
   .contact-cta-socials{gap:clamp(10px,3vw,18px);margin-top:27px}
   .contact-cta-socials img{width:clamp(38px,11vw,49px);height:clamp(38px,11vw,49px)}
   .contact-cta-book{min-height:48px;margin-top:25px;padding:13px 23px;font-size:14px}
 }
+@media(prefers-reduced-motion:reduce){.contact-cta-panel::before{transform:none;will-change:auto}}
 
 /* Home page sections after the hero. */
 .home-sections{background:#fff;color:#141414}
@@ -482,7 +486,7 @@
 .home-sections h2[data-parallax]{transform:none;transition:none}
 
 /* The portrait stays fixed inside its crop to avoid scroll-linked layout jitter. */
-.home-about-image-wrap img{scale:1.12}
+.home-about-image-wrap img{scale:1.12;translate:0 var(--portrait-shift,0px);will-change:translate}
 @media(prefers-reduced-motion:reduce){.home-about-image-wrap img{scale:none;translate:none;will-change:auto}}
 /* Vinyl loading experience, exclusive to the music route. */
 .music-preloader{z-index:100;background:#faf8f5;color:#191919;gap:0;padding:32px 20px;letter-spacing:normal;animation:loader-arrive .3s ease both}

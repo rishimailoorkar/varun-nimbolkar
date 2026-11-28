@@ -71,23 +71,24 @@ function useScrollMotion(root: RefObject<HTMLDivElement | null>) {
     const host = root.current;
     if (!host) return;
     const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const scene = host.querySelector<HTMLElement>('.home-interlude');
+    const portrait = host.querySelector<HTMLElement>('.home-about-image-wrap');
     let frame = 0;
     const update = () => {
       frame = 0;
       if (media.matches) return;
-      if (scene) {
-        const bounds = scene.getBoundingClientRect();
-        if (bounds.bottom < 0 || bounds.top > innerHeight) return;
-        const progress = Math.max(0, Math.min(1, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
-        scene.style.setProperty('--image-shift', `${((0.5 - progress) * bounds.height * 0.12).toFixed(1)}px`);
+      if (portrait) {
+        const bounds = portrait.getBoundingClientRect();
+        if (bounds.bottom >= 0 && bounds.top <= innerHeight) {
+          const progress = Math.max(0, Math.min(1, (innerHeight - bounds.top) / (innerHeight + bounds.height)));
+          portrait.style.setProperty('--portrait-shift', `${((0.5 - progress) * 28).toFixed(1)}px`);
+        }
       }
 
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const setup = () => {
       if (media.matches) {
-        scene?.style.removeProperty('--image-shift');
+        portrait?.style.removeProperty('--portrait-shift');
       }
       else schedule();
     };
@@ -96,7 +97,13 @@ function useScrollMotion(root: RefObject<HTMLDivElement | null>) {
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     media.addEventListener('change', change);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); media.removeEventListener('change', change); };
+    return () => {
+      cancelAnimationFrame(frame);
+      portrait?.style.removeProperty('--portrait-shift');
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      media.removeEventListener('change', change);
+    };
   }, [root]);
 }
 
