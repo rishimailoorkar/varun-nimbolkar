@@ -200,8 +200,8 @@ export function AboutPage() {
           <div className="about-bio-inner">
             <div className="about-bio-media" data-parallax-layer data-parallax-speed="0.038" data-parallax-max="16">
               <img
-                src="/images/about/bio-varun.webp"
-                alt="Varun Nimbolkar playing sitar indoors"
+                src="/images/about/bio-varun-red.webp"
+                alt="Varun Nimbolkar performing sitar under red stage lighting"
                 className="about-bio-photo"
                 width={1200}
                 height={1500}

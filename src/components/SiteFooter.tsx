@@ -14,12 +14,11 @@ export function SiteFooter() {
       <div className="footer-tagline">
         <h2>
           <span style={{ display: 'block', whiteSpace: 'nowrap' }}>THE TUNES WHERE TRADITION</span>
-          <span style={{ display: 'block', whiteSpace: 'nowrap' }}>MEETS GENRE-DEFYING</span>
-          <span style={{ display: 'block', whiteSpace: 'nowrap' }}>AUDACIOUS ELECTRONIC SOUNDS</span>
+          <span style={{ display: 'block', whiteSpace: 'nowrap' }}>MEETS ELECTRICITY</span>
         </h2>
       </div>
     </div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} VARUN NIMBOLKAR</span><span className="footer-bottom-tagline">THE TUNES WHERE TRADITION<br/>MEETS GENRE-DEFYING<br/>AUDACIOUS ELECTRONIC SOUNDS</span><a href="#top">BACK TO TOP <ArrowUp width={17} height={17} aria-hidden="true"/></a></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} VARUN NIMBOLKAR</span><span className="footer-bottom-tagline">THE TUNES WHERE TRADITION<br/>MEETS ELECTRICITY</span><a href="#top">BACK TO TOP <ArrowUp width={17} height={17} aria-hidden="true"/></a></div>
     <div className="footer-art" aria-hidden="true"/>
   </footer>;
 }

@@ -49,6 +49,6 @@ export function HeroSection({ inverted = false }: { inverted?: boolean }) {
       <div className="project-heading"><h1>The Sitara<br/>Devi Project</h1><p>Composer · Producer · Sitar Player</p></div>
       <FeaturedPress/>
     </div>
-    <HeroContent/><HeroAudio surface={surface}/>
+    <HeroContent/><HeroAudio/>
   </section>;
 }
