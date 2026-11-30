@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 const TRACK = '/audio/amrita-2-0.mp3';
 const CUE_SECONDS = 2 * 60 + 23;
 const PLAYER_KEY = 'varun-player-active';
+const HOME_INTRO_KEY = 'varun-home-sound-intro-played';
 
 export function HeroAudio() {
   const [enabled, setEnabled] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const wantsPlayback = useRef(true);
+  const firstHomeVisit = useRef(sessionStorage.getItem(HOME_INTRO_KEY) !== 'true');
+  const wantsPlayback = useRef(firstHomeVisit.current);
   const blockedByPlayer = useRef(sessionStorage.getItem(PLAYER_KEY) === 'true');
 
   const ensureAudio = () => {
@@ -76,14 +78,17 @@ export function HeroAudio() {
       }
     };
 
-    audio.addEventListener('loadedmetadata', begin, { once: true });
+    if (firstHomeVisit.current) {
+      sessionStorage.setItem(HOME_INTRO_KEY, 'true');
+      audio.addEventListener('loadedmetadata', begin, { once: true });
+      document.addEventListener('pointerdown', unlock, { once: true, capture: true });
+      document.addEventListener('keydown', unlock, { once: true, capture: true });
+      void playFromCue(true);
+    }
     audio.addEventListener('ended', replay);
-    document.addEventListener('pointerdown', unlock, { once: true, capture: true });
-    document.addEventListener('keydown', unlock, { once: true, capture: true });
     window.addEventListener('message', player);
     window.addEventListener('storage', player);
     document.addEventListener('visibilitychange', visibility);
-    void playFromCue(true);
 
     return () => {
       audio.pause();
