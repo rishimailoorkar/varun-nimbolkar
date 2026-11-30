@@ -28,6 +28,34 @@
     "caption": ""
   },
   {
+    "id": "024aaf08b1929fa6",
+    "categories": [
+      "Live & Stage"
+    ],
+    "width": 6240,
+    "height": 4160,
+    "variants": [
+      {
+        "src": "/images/gallery/024aaf08b1929fa6-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/gallery/024aaf08b1929fa6-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/gallery/024aaf08b1929fa6-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/gallery/024aaf08b1929fa6-2400.webp",
+        "width": 2400
+      }
+    ],
+    "alt": "Varun Nimbolkar performing sitar in black and white live session",
+    "caption": ""
+  },
+  {
     "id": "b41fcb94f66d7957",
     "categories": [
       "Live & Stage"
@@ -53,34 +81,6 @@
       }
     ],
     "alt": "Varun Nimbolkar standing in front of street art mural with angel wings",
-    "caption": ""
-  },
-  {
-    "id": "12729b30c1ff8905",
-    "categories": [
-      "Live & Stage"
-    ],
-    "width": 6000,
-    "height": 4000,
-    "variants": [
-      {
-        "src": "/images/gallery/12729b30c1ff8905-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/gallery/12729b30c1ff8905-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/gallery/12729b30c1ff8905-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/images/gallery/12729b30c1ff8905-2400.webp",
-        "width": 2400
-      }
-    ],
-    "alt": "Varun Nimbolkar seated cross-legged playing sitar against colourful wall mural",
     "caption": ""
   },
   {
@@ -140,31 +140,59 @@
     "caption": ""
   },
   {
-    "id": "024aaf08b1929fa6",
+    "id": "12729b30c1ff8905",
     "categories": [
       "Live & Stage"
     ],
-    "width": 6240,
-    "height": 4160,
+    "width": 6000,
+    "height": 4000,
     "variants": [
       {
-        "src": "/images/gallery/024aaf08b1929fa6-480.webp",
+        "src": "/images/gallery/12729b30c1ff8905-480.webp",
         "width": 480
       },
       {
-        "src": "/images/gallery/024aaf08b1929fa6-960.webp",
+        "src": "/images/gallery/12729b30c1ff8905-960.webp",
         "width": 960
       },
       {
-        "src": "/images/gallery/024aaf08b1929fa6-1440.webp",
+        "src": "/images/gallery/12729b30c1ff8905-1440.webp",
         "width": 1440
       },
       {
-        "src": "/images/gallery/024aaf08b1929fa6-2400.webp",
+        "src": "/images/gallery/12729b30c1ff8905-2400.webp",
         "width": 2400
       }
     ],
-    "alt": "Varun Nimbolkar performing sitar in black and white live session",
+    "alt": "Varun Nimbolkar seated cross-legged playing sitar against colourful wall mural",
+    "caption": ""
+  },
+  {
+    "id": "327d38fc9a4ac711",
+    "categories": [
+      "Live & Stage"
+    ],
+    "width": 6132,
+    "height": 4088,
+    "variants": [
+      {
+        "src": "/images/gallery/327d38fc9a4ac711-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/gallery/327d38fc9a4ac711-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/gallery/327d38fc9a4ac711-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/gallery/327d38fc9a4ac711-2400.webp",
+        "width": 2400
+      }
+    ],
+    "alt": "Black and white performance ensemble playing live under neon light installation",
     "caption": ""
   },
   {
@@ -196,6 +224,34 @@
     "caption": ""
   },
   {
+    "id": "df40fc195b4f181d",
+    "categories": [
+      "Live & Stage"
+    ],
+    "width": 6720,
+    "height": 4480,
+    "variants": [
+      {
+        "src": "/images/gallery/df40fc195b4f181d-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/gallery/df40fc195b4f181d-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/gallery/df40fc195b4f181d-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/gallery/df40fc195b4f181d-2400.webp",
+        "width": 2400
+      }
+    ],
+    "alt": "Behind the scenes: creative process sketchbook with illustrated live band drawings",
+    "caption": ""
+  },
+  {
     "id": "556e414652a90229",
     "categories": [
       "Live & Stage"
@@ -224,62 +280,6 @@
     "caption": ""
   },
   {
-    "id": "fe7d37d68a55c874",
-    "categories": [
-      "Live & Stage"
-    ],
-    "width": 6060,
-    "height": 4040,
-    "variants": [
-      {
-        "src": "/images/gallery/fe7d37d68a55c874-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/gallery/fe7d37d68a55c874-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/gallery/fe7d37d68a55c874-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/images/gallery/fe7d37d68a55c874-2400.webp",
-        "width": 2400
-      }
-    ],
-    "alt": "Artist perspective from sound desk facing the concert audience and stage lights",
-    "caption": ""
-  },
-  {
-    "id": "f92bde6f163e64b8",
-    "categories": [
-      "Live & Stage"
-    ],
-    "width": 6720,
-    "height": 4480,
-    "variants": [
-      {
-        "src": "/images/gallery/f92bde6f163e64b8-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/gallery/f92bde6f163e64b8-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/gallery/f92bde6f163e64b8-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/images/gallery/f92bde6f163e64b8-2400.webp",
-        "width": 2400
-      }
-    ],
-    "alt": "Atmospheric venue view of packed audience under curved neon lighting",
-    "caption": ""
-  },
-  {
     "id": "0fb9de1ff56618d9",
     "categories": [
       "Live & Stage"
@@ -305,34 +305,6 @@
       }
     ],
     "alt": "Energetic live concert with band, sitar, and dancing crowd under red lights",
-    "caption": ""
-  },
-  {
-    "id": "327d38fc9a4ac711",
-    "categories": [
-      "Live & Stage"
-    ],
-    "width": 6132,
-    "height": 4088,
-    "variants": [
-      {
-        "src": "/images/gallery/327d38fc9a4ac711-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/gallery/327d38fc9a4ac711-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/gallery/327d38fc9a4ac711-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/images/gallery/327d38fc9a4ac711-2400.webp",
-        "width": 2400
-      }
-    ],
-    "alt": "Black and white performance ensemble playing live under neon light installation",
     "caption": ""
   },
   {
@@ -389,6 +361,34 @@
       }
     ],
     "alt": "Warm expressive portrait of Varun Nimbolkar smiling with his sitar",
+    "caption": ""
+  },
+  {
+    "id": "83183892b5f4a182",
+    "categories": [
+      "Live & Stage"
+    ],
+    "width": 6283,
+    "height": 4189,
+    "variants": [
+      {
+        "src": "/images/gallery/83183892b5f4a182-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/gallery/83183892b5f4a182-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/gallery/83183892b5f4a182-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/gallery/83183892b5f4a182-2400.webp",
+        "width": 2400
+      }
+    ],
+    "alt": "Dramatic monochrome stage lighting capturing Varun Nimbolkar on sitar",
     "caption": ""
   },
   {
@@ -476,35 +476,35 @@
     "caption": ""
   },
   {
-    "id": "83183892b5f4a182",
+    "id": "fe7d37d68a55c874",
     "categories": [
       "Live & Stage"
     ],
-    "width": 6283,
-    "height": 4189,
+    "width": 6060,
+    "height": 4040,
     "variants": [
       {
-        "src": "/images/gallery/83183892b5f4a182-480.webp",
+        "src": "/images/gallery/fe7d37d68a55c874-480.webp",
         "width": 480
       },
       {
-        "src": "/images/gallery/83183892b5f4a182-960.webp",
+        "src": "/images/gallery/fe7d37d68a55c874-960.webp",
         "width": 960
       },
       {
-        "src": "/images/gallery/83183892b5f4a182-1440.webp",
+        "src": "/images/gallery/fe7d37d68a55c874-1440.webp",
         "width": 1440
       },
       {
-        "src": "/images/gallery/83183892b5f4a182-2400.webp",
+        "src": "/images/gallery/fe7d37d68a55c874-2400.webp",
         "width": 2400
       }
     ],
-    "alt": "Dramatic monochrome stage lighting capturing Varun Nimbolkar on sitar",
+    "alt": "Artist perspective from sound desk facing the concert audience and stage lights",
     "caption": ""
   },
   {
-    "id": "df40fc195b4f181d",
+    "id": "f92bde6f163e64b8",
     "categories": [
       "Live & Stage"
     ],
@@ -512,23 +512,23 @@
     "height": 4480,
     "variants": [
       {
-        "src": "/images/gallery/df40fc195b4f181d-480.webp",
+        "src": "/images/gallery/f92bde6f163e64b8-480.webp",
         "width": 480
       },
       {
-        "src": "/images/gallery/df40fc195b4f181d-960.webp",
+        "src": "/images/gallery/f92bde6f163e64b8-960.webp",
         "width": 960
       },
       {
-        "src": "/images/gallery/df40fc195b4f181d-1440.webp",
+        "src": "/images/gallery/f92bde6f163e64b8-1440.webp",
         "width": 1440
       },
       {
-        "src": "/images/gallery/df40fc195b4f181d-2400.webp",
+        "src": "/images/gallery/f92bde6f163e64b8-2400.webp",
         "width": 2400
       }
     ],
-    "alt": "Behind the scenes: creative process sketchbook with illustrated live band drawings",
+    "alt": "Atmospheric venue view of packed audience under curved neon lighting",
     "caption": ""
   },
   {
