@@ -49,9 +49,6 @@ export function CollabPage() {
               <span className="collab-coverage-dash" aria-hidden="true" />
               <span>Collaborations</span>
             </div>
-            <div className="collab-coverage-right">
-              <span>05 Selected Features</span>
-            </div>
           </div>
         </section>
 

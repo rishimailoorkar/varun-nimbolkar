@@ -12,25 +12,25 @@ const releases = [
   },
   {
     title: 'Amrita 2.0',
-    detail: '2025 · EP – Bah Bah Black Sheep',
+    detail: '2025 · EP',
     image: '/images/discovery%20section/amritha%202.0.webp',
     href: 'https://open.spotify.com/track/73A1OKz2pcuu7FlPMpglpB?autoplay_ok=1',
   },
   {
     title: "Queen's Bath",
-    detail: '2025 · EP – Bah Bah Black Sheep',
+    detail: '2025 · EP',
     image: '/images/discovery%20section/queens%20bath.webp',
     href: 'https://open.spotify.com/track/4evm9RtGfq6V8kGJEB4qU5?autoplay_ok=1',
   },
   {
     title: '!Okay',
-    detail: '2025 · EP – Bah Bah Black Sheep',
+    detail: '2025 · EP',
     image: '/images/discovery%20section/!Okay.webp',
     href: 'https://open.spotify.com/track/0Gz7XEiXXFldwytS3MQh7Z?autoplay_ok=1',
   },
   {
     title: 'Amrita',
-    detail: '2025 · Single / EP track – Bah Bah Black Sheep',
+    detail: '2025 · Single',
     image: '/images/discovery%20section/amrita.webp',
     href: 'https://open.spotify.com/track/4rtUWUAqAWLh0jJIdAPRDl?autoplay_ok=1',
   },
@@ -42,7 +42,7 @@ const releases = [
   },
   {
     title: 'Remnants',
-    detail: '2023 · Single – Dreams For A Living',
+    detail: '2023 · Single',
     image: '/images/discovery%20section/remnanrts.webp',
     href: 'https://open.spotify.com/track/1T697gcRlo6nVYzKj6ryNL?autoplay_ok=1',
   },
