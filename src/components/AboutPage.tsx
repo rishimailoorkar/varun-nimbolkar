@@ -273,10 +273,6 @@ export function AboutPage() {
                 grooves for immersive live concert experiences across the UK and India.
               </p>
               <div className="about-tours-coverage" aria-label="Tours and stages overview">
-                <div className="about-tours-coverage-left">
-                  <span className="about-tours-coverage-dash" aria-hidden="true" />
-                  <span>TOURS &amp; STAGES</span>
-                </div>
                 <div className="about-tours-coverage-right">
                   <span>{String(TOUR_HIGHLIGHTS.length).padStart(2, '0')} FEATURES</span>
                 </div>
