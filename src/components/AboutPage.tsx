@@ -186,10 +186,10 @@ export function AboutPage() {
           <div className="about-hero-stage" ref={heroRef}>
             <img
               src="/images/about/hero-stage.webp"
-              alt="Varun Nimbolkar performing sitar with live electronics with audience visible"
+              alt="Varun Nimbolkar performing live sitar on stage under spotlighting"
               className="about-hero-img"
-              width={2400}
-              height={1603}
+              width={1024}
+              height={683}
               fetchPriority="high"
             />
           </div>
