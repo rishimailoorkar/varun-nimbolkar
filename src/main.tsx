@@ -16,6 +16,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { ContactPage } from './components/ContactPage';
 import { ContactCTA } from './components/ContactCTA';
 import { PagePreloader } from './components/PagePreloader';
+import { applyRouteSeo } from './seo';
 
 const inverted = location.pathname.startsWith("/color");
 document.documentElement.classList.toggle("color-home", inverted);
@@ -60,6 +61,16 @@ function isPressRoute(pathname: string, hash: string): boolean {
   );
 }
 
+function resolvePrimaryRoute(pathname: string, hash: string): string {
+  if (isCollabRoute(pathname, hash)) return '/collab';
+  if (isAboutRoute(pathname, hash)) return '/about';
+  if (pathname.startsWith('/gallery')) return '/gallery';
+  if (pathname.startsWith('/contact') || pathname.startsWith('/book')) return '/contact';
+  if (pathname.startsWith('/newmusicplayer') || pathname.startsWith('/music')) return '/music';
+  if (isPressRoute(pathname, hash)) return '/press';
+  return '/';
+}
+
 function App() {
   const [path, setPath] = useState(location.pathname);
   const [hash, setHash] = useState(location.hash);
@@ -76,6 +87,12 @@ function App() {
       window.removeEventListener('hashchange', handlePop);
     };
   }, []);
+
+  const primaryRoute = resolvePrimaryRoute(path, hash);
+
+  useEffect(() => {
+    applyRouteSeo(primaryRoute);
+  }, [primaryRoute]);
 
   if (isCollabRoute(path, hash)) return <PagePreloader key="collab"><CollabPage/></PagePreloader>;
   if (isAboutRoute(path, hash)) return <PagePreloader key="about"><AboutPage/></PagePreloader>;
