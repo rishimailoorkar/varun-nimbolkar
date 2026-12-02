@@ -188,8 +188,8 @@ export function AboutPage() {
               src="/images/about/hero-stage.webp"
               alt="Varun Nimbolkar performing live sitar on stage under spotlighting"
               className="about-hero-img"
-              width={1024}
-              height={683}
+              width={2768}
+              height={1848}
               fetchPriority="high"
             />
           </div>
