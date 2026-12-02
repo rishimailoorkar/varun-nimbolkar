@@ -23,8 +23,8 @@ export function PagePreloader({ children, music = false }: { children: ReactNode
     const portrait = new Image();
     portrait.src = '/images/preloader-portrait.webp';
     let minimumTimer: number;
-    const minimum = new Promise<void>(resolve => { minimumTimer = window.setTimeout(resolve, 1100); });
-    const fallbackTimer = window.setTimeout(finish, 3500);
+    const minimum = new Promise<void>(resolve => { minimumTimer = window.setTimeout(resolve, 350); });
+    const fallbackTimer = window.setTimeout(finish, 1500);
     Promise.all([minimum, portrait.decode().catch(() => {}), Promise.resolve()]).then(() => {
       finish();
     });

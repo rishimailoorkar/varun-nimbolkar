@@ -1,22 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/tinos/400.css';
 import '@fontsource/plus-jakarta-sans/400.css';
 import '@fontsource/plus-jakarta-sans/500.css';
 import './styles.css';
-import { GalleryPage } from './components/GalleryPage';
-import { MusicPage } from './components/MusicPage';
-import { PressPage } from './components/PressPage';
-import { AboutPage } from './components/AboutPage';
-import { CollabPage } from './components/CollabPage';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { HomeSections } from './components/HomeSections';
 import { SiteFooter } from './components/SiteFooter';
-import { ContactPage } from './components/ContactPage';
 import { ContactCTA } from './components/ContactCTA';
 import { PagePreloader } from './components/PagePreloader';
-import { applyRouteSeo } from './seo';
+import { applyRouteSeo, ROUTE_SEO_MAP } from './seo';
+import { trackPageView } from './utils/analytics';
+
+const GalleryPage = lazy(() => import('./components/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const MusicPage = lazy(() => import('./components/MusicPage').then((m) => ({ default: m.MusicPage })));
+const PressPage = lazy(() => import('./components/PressPage').then((m) => ({ default: m.PressPage })));
+const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
+const CollabPage = lazy(() => import('./components/CollabPage').then((m) => ({ default: m.CollabPage })));
+const ContactPage = lazy(() => import('./components/ContactPage').then((m) => ({ default: m.ContactPage })));
 
 const inverted = location.pathname.startsWith("/color");
 document.documentElement.classList.toggle("color-home", inverted);
@@ -92,15 +94,16 @@ function App() {
 
   useEffect(() => {
     applyRouteSeo(primaryRoute);
+    trackPageView(primaryRoute, (ROUTE_SEO_MAP[primaryRoute] || ROUTE_SEO_MAP['/']).title);
   }, [primaryRoute]);
 
-  if (isCollabRoute(path, hash)) return <PagePreloader key="collab"><CollabPage/></PagePreloader>;
-  if (isAboutRoute(path, hash)) return <PagePreloader key="about"><AboutPage/></PagePreloader>;
-  if (path.startsWith("/gallery")) return <PagePreloader key="gallery"><GalleryPage/></PagePreloader>;
-  if (path.startsWith("/contact") || path.startsWith("/book")) return <PagePreloader key="contact"><ContactPage/></PagePreloader>;
-  if (path.startsWith("/newmusicplayer")) return <PagePreloader key="newmusicplayer" music><MusicPage recordIsland/></PagePreloader>;
-  if (isPressRoute(path, hash)) return <PagePreloader key="press"><PressPage/></PagePreloader>;
-  if (path.startsWith("/music")) return <PagePreloader key="music" music><MusicPage/></PagePreloader>;
+  if (isCollabRoute(path, hash)) return <PagePreloader key="collab"><Suspense fallback={null}><CollabPage/></Suspense></PagePreloader>;
+  if (isAboutRoute(path, hash)) return <PagePreloader key="about"><Suspense fallback={null}><AboutPage/></Suspense></PagePreloader>;
+  if (path.startsWith("/gallery")) return <PagePreloader key="gallery"><Suspense fallback={null}><GalleryPage/></Suspense></PagePreloader>;
+  if (path.startsWith("/contact") || path.startsWith("/book")) return <PagePreloader key="contact"><Suspense fallback={null}><ContactPage/></Suspense></PagePreloader>;
+  if (path.startsWith("/newmusicplayer")) return <PagePreloader key="newmusicplayer" music><Suspense fallback={null}><MusicPage recordIsland/></Suspense></PagePreloader>;
+  if (isPressRoute(path, hash)) return <PagePreloader key="press"><Suspense fallback={null}><PressPage/></Suspense></PagePreloader>;
+  if (path.startsWith("/music")) return <PagePreloader key="music" music><Suspense fallback={null}><MusicPage/></Suspense></PagePreloader>;
   return <PagePreloader key={path}><a className="skip-link" href="#about">Skip to content</a><Navbar/><main id="top"><HeroSection inverted={inverted}/>
     <HomeSections/>
     <ContactCTA/>

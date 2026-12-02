@@ -1,4 +1,5 @@
 import { ArrowUp, ArrowUpRight } from './Icons';
+import { trackSocialClick, trackStreamingClick } from '../utils/analytics';
 
 export function SiteFooter() {
   return <footer className="site-footer">
@@ -10,7 +11,7 @@ export function SiteFooter() {
         ['Apple Music', 'https://music.apple.com/in/artist/varun-nimbolkar/1566186954'],
         ['YouTube', 'https://www.youtube.com/@varunnimbolkar'],
         ['Instagram', 'https://www.instagram.com/varun_nimbolkar/'],
-      ].map(([label, url]) => <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight width={14} height={14} aria-hidden="true"/></a>)}</nav>
+      ].map(([label, url]) => <a key={label} href={url} target="_blank" rel="noopener noreferrer" onClick={() => (label === 'Instagram' ? trackSocialClick(label, url, 'footer') : trackStreamingClick(label, url, 'footer'))}>{label}<ArrowUpRight width={14} height={14} aria-hidden="true"/></a>)}</nav>
       <div className="footer-tagline">
         <h2>
           <span style={{ display: 'block', whiteSpace: 'nowrap' }}>THE TUNES WHERE TRADITION</span>

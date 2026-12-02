@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef, type FormEvent, type ReactNode } from 'react';
 import { Navbar } from './Navbar';
 import { SiteFooter } from './SiteFooter';
+import { trackBookingSubmit } from '../utils/analytics';
 import { ArrowUpRight, ArrowLeft, ArrowRight } from './Icons';
 
 function Field({ label, children, wide = false }: { label: string; children: ReactNode; wide?: boolean }) {
@@ -35,8 +36,9 @@ export function ContactPage() {
    const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
    const result = await response.json();
    if (!response.ok || result.ok !== true) throw new Error(result.error || 'Your enquiry could not be sent. Please try again.');
+   trackBookingSubmit('success');
    setStatus('Thank you. Your enquiry has been sent.'); form.reset(); setEnquiryType(''); setStep(0); setFurthest(0);
-  } catch (error) { setStatus(error instanceof Error ? error.message : 'Unable to send. Please try again.'); }
+  } catch (error) { trackBookingSubmit('error'); setStatus(error instanceof Error ? error.message : 'Unable to send. Please try again.'); }
   finally { setSending(false); }
  };
  return <div className="contact-page"><Navbar/><main id="top">

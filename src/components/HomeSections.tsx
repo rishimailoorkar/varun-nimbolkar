@@ -148,7 +148,7 @@ export function HomeSections() {
   return <div className="home-sections" ref={root}>
     <section className="home-about" id="about" aria-labelledby="home-about-title">
       <div className="home-about-inner">
-        <div className="home-about-image-wrap" data-parallax="0.07"><img src="/images/home/about-varun.png" width="347" height="520" loading="lazy" alt="Varun Nimbolkar playing sitar in front of colourful artwork" /></div>
+        <div className="home-about-image-wrap" data-parallax="0.07"><img src="/images/home/about-varun.webp" width="347" height="520" loading="lazy" alt="Varun Nimbolkar playing sitar in front of colourful artwork" /></div>
         <div className="home-about-copy">
           <span className="home-kicker" data-parallax="0.04">MEET VARUN NIMBOLKAR</span>
           <h2 id="home-about-title" data-parallax="0.06">Classical roots.<br/><em>An Evolving Sound.</em></h2>

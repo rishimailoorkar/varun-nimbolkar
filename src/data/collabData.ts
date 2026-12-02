@@ -65,7 +65,7 @@ export const SELECTED_COLLABORATIONS: CollabProject[] = [
     title: 'Maya',
     artist: 'Derek & The Cats',
     description: "Featured artist on the track 'Maya' from the album People to Meet, Places to See.",
-    artwork: '/images/collab/maya.png',
+    artwork: '/images/collab/maya.webp',
     artworkAlt: "Maya track artwork from Derek & The Cats' album People to Meet, Places to See",
     streamUrl: 'https://www.amazon.com/music/player/artists/B0944N9V1H/varun-nimbolkar',
     streamLabel: 'Listen to Track',

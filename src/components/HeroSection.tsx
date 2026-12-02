@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { NoisyTrailCanvas } from './NoisyTrailCanvas';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { HeroAudio } from './HeroAudio';
 import { ArrowDown, Play } from './Icons';
+
+const NoisyTrailCanvas = lazy(() => import('./NoisyTrailCanvas').then((m) => ({ default: m.NoisyTrailCanvas })));
 
 import { PRESS_ARTICLES } from '../data/press';
 
@@ -44,7 +45,7 @@ export function HeroSection({ inverted = false }: { inverted?: boolean }) {
   const surface = useRef<HTMLElement>(null);
   return <section id="home" className="hero" ref={surface} aria-label="Varun Nimbolkar performing with sitar">
     <img className="hero-fallback" src={inverted ? "/images/stage-color.webp" : "/images/stage-mono.webp"} alt="Varun Nimbolkar seated onstage playing the sitar" fetchPriority="high" width="2560" height="1424"/>
-    <NoisyTrailCanvas surface={surface} inverted={inverted}/><div className="readability-overlay" aria-hidden="true"/>
+    <Suspense fallback={null}><NoisyTrailCanvas surface={surface} inverted={inverted}/></Suspense><div className="readability-overlay" aria-hidden="true"/>
     <div className="hero-editorial">
       <div className="project-heading"><h1>The Sitara<br/>Devi Project</h1><p>Composer · Producer · Sitar Player</p></div>
       <FeaturedPress/>

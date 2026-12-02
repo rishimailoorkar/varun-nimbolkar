@@ -579,3 +579,19 @@
   }
 }
 
+.collab-page a:focus-visible,
+.collab-page button:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collab-performance-image,
+  .collab-card-image,
+  .collab-card-link,
+  .collab-featured-card-link {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

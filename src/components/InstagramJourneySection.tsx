@@ -12,27 +12,27 @@ interface InstaImage {
 
 const INSTA_IMAGES: InstaImage[] = [
   {
-    src: '/images/images%20instaa/Screenshot%202026-11-02%20175225.png',
+    src: '/images/images%20instaa/Screenshot%202026-11-02%20175225.webp',
     alt: 'Varun Nimbolkar playing sitar outdoors',
     url: 'https://www.instagram.com/reel/DSY7wViDA6I/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
   },
   {
-    src: '/images/images%20instaa/Screenshot%202026-11-02%20175234.png',
+    src: '/images/images%20instaa/Screenshot%202026-11-02%20175234.webp',
     alt: 'Varun Nimbolkar - Amrita Live version',
     url: 'https://www.instagram.com/reel/DQULcutiLNX/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
   },
   {
-    src: '/images/images%20instaa/Screenshot%202026-11-02%20175308.png',
+    src: '/images/images%20instaa/Screenshot%202026-11-02%20175308.webp',
     alt: 'The Sitara Devi Project - Magnetic Music Season 04',
     url: 'https://www.instagram.com/reel/DMk5LJ3tqgF/?utm_source=ig_web_copy_link&srtk=MzRlODBiNWFlZA==',
   },
   {
-    src: '/images/images%20instaa/Screenshot%202026-11-02%20175334.png',
+    src: '/images/images%20instaa/Screenshot%202026-11-02%20175334.webp',
     alt: 'Varun Nimbolkar live performance with sitar under stage lighting',
     url: 'https://www.instagram.com/reel/DC0qjMroQP4/?utm_source=ig_web_copy_link&dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
   },
   {
-    src: '/images/images%20instaa/Screenshot%202026-11-02%20180916.png',
+    src: '/images/images%20instaa/Screenshot%202026-11-02%20180916.webp',
     alt: 'Varun Nimbolkar - The Trial Room with Junaid Ahmed',
     url: 'https://www.instagram.com/reel/DDjR75ssSSz/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
   },

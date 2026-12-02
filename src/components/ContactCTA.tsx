@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { SOCIAL_LINKS } from '../config';
 import { ArrowUpRight } from './Icons';
+import { trackBookingCtaClick, trackSocialClick, trackStreamingClick } from '../utils/analytics';
 
 export function ContactCTA({ light = false, hideSocials = false }: { light?: boolean; hideSocials?: boolean }) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -40,9 +41,9 @@ export function ContactCTA({ light = false, hideSocials = false }: { light?: boo
     <div className="contact-cta-panel" ref={panelRef}>
       <div className="contact-cta-intro">
         <h2 id="contact-cta-title">It's Time To Make<br/><em>Some Noise.</em></h2>
-        <a className="contact-cta-book" href="/contact">BOOK VARUN <ArrowUpRight width={22} height={22} aria-hidden="true" /></a>
+        <a className="contact-cta-book" href="/contact" onClick={() => trackBookingCtaClick('contact_cta')}>BOOK VARUN <ArrowUpRight width={22} height={22} aria-hidden="true" /></a>
         {!hideSocials && <nav className="contact-cta-socials" aria-label="Connect with Varun">{SOCIAL_LINKS.map(({ name, image, href }) =>
-          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — opens in a new tab`}><img src={image} width="49" height="49" alt="" /></a>
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — opens in a new tab`} onClick={() => (name === 'Instagram' ? trackSocialClick(name, href, 'contact_cta') : trackStreamingClick(name, href, 'contact_cta'))}><img src={image} width="49" height="49" alt="" /></a>
         )}</nav>}
       </div>
     </div>

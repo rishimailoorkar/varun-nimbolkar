@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://varun-nimbolkar.vercel.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://varunnimbolkar.com').replace(/\/+$/, '');
 
 const SEO_ROUTES = [
   {
@@ -45,7 +45,7 @@ const SEO_ROUTES = [
     title: 'Press Release — Varun Nimbolkar',
     description:
       'Editorial features, music reviews, and press coverage of Varun Nimbolkar from Rolling Stone India, Mid-Day, Homegrown, and more.',
-    image: '/images/DSC00337.JPEG',
+    image: '/images/DSC00337.webp',
   },
   {
     path: '/contact',
@@ -86,8 +86,13 @@ function seoStaticPlugin() {
         const t = escapeHtml(route.title);
         const d = escapeHtml(route.description);
 
-        let html = baseHtml.replace(/https:\/\/varun-nimbolkar\.vercel\.app/g, SITE_URL);
+        let html = baseHtml.replace(/https:\/\/varunnimbolkar\.com/g, SITE_URL);
         html = replaceTag(html, /<title>[\s\S]*?<\/title>/i, `<title>${t}</title>`);
+        html = replaceTag(
+          html,
+          /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+          `<link rel="canonical" href="${fullUrl}" />`
+        );
         html = replaceTag(
           html,
           /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
@@ -169,4 +174,14 @@ function seoStaticPlugin() {
 
 export default defineConfig({
   plugins: [seoStaticPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'vendor-three';
+          if (id.includes('node_modules/react')) return 'vendor-react';
+        },
+      },
+    },
+  },
 });

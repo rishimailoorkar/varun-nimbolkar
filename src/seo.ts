@@ -14,7 +14,7 @@ export const SITE_NAME = 'Varun Nimbolkar';
 export const SITE_URL = (
   (typeof import.meta !== 'undefined' &&
     (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL) ||
-  'https://varun-nimbolkar.vercel.app'
+  'https://varunnimbolkar.com'
 ).replace(/\/+$/, '');
 
 export const PRIMARY_SEO_ROUTES: RouteSeo[] = [
@@ -58,7 +58,7 @@ export const PRIMARY_SEO_ROUTES: RouteSeo[] = [
     title: 'Press Release — Varun Nimbolkar',
     description:
       'Editorial features, music reviews, and press coverage of Varun Nimbolkar from Rolling Stone India, Mid-Day, Homegrown, and more.',
-    image: '/images/DSC00337.JPEG',
+    image: '/images/DSC00337.webp',
   },
   {
     path: '/contact',
@@ -83,12 +83,23 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string): vo
   el.setAttribute('content', content);
 }
 
+function upsertCanonical(href: string): void {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 export function applyRouteSeo(routePath: string): void {
   const meta = ROUTE_SEO_MAP[routePath] || ROUTE_SEO_MAP['/'];
   const fullUrl = `${SITE_URL}${meta.path === '/' ? '/' : meta.path}`;
   const fullImage = `${SITE_URL}${meta.image}`;
 
   document.title = meta.title;
+  upsertCanonical(fullUrl);
   upsertMeta('name', 'description', meta.description);
 
   upsertMeta('property', 'og:type', 'website');

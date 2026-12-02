@@ -1,5 +1,6 @@
 import { SoundHigh, SoundOff } from './Icons';
 import { useEffect, useRef, useState } from 'react';
+import { trackMusicInteraction } from '../utils/analytics';
 
 const TRACK = '/audio/amrita-2-0.mp3';
 const CUE_SECONDS = 2 * 60 + 23;
@@ -16,7 +17,7 @@ export function HeroAudio() {
   const ensureAudio = () => {
     if (!audioRef.current) {
       const audio = new Audio(TRACK);
-      audio.preload = 'auto';
+      audio.preload = firstHomeVisit.current ? 'metadata' : 'none';
       audio.volume = 0.28;
       audioRef.current = audio;
     }
@@ -45,8 +46,13 @@ export function HeroAudio() {
   };
 
   const toggle = () => {
-    if (enabled) stop();
-    else void playFromCue(true);
+    if (enabled) {
+      stop();
+      trackMusicInteraction('pause', 'Amrita 2.0', 'hero_audio');
+    } else {
+      void playFromCue(true);
+      trackMusicInteraction('play', 'Amrita 2.0', 'hero_audio');
+    }
   };
 
   useEffect(() => {
