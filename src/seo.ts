@@ -73,6 +73,14 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeo> = Object.fromEntries(
   PRIMARY_SEO_ROUTES.map((route) => [route.path, route])
 );
 
+export const NOT_FOUND_SEO: RouteSeo = {
+  path: '/404',
+  title: '404 — Page Not Found | Varun Nimbolkar',
+  description:
+    "The page you're looking for could not be found. Explore Varun Nimbolkar's music, collaborations and work.",
+  image: '/images/stage-mono.webp',
+};
+
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -81,6 +89,11 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string): vo
     document.head.appendChild(el);
   }
   el.setAttribute('content', content);
+}
+
+function removeMeta(attr: 'name' | 'property', key: string): void {
+  const el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (el) el.remove();
 }
 
 function upsertCanonical(href: string): void {
@@ -94,13 +107,20 @@ function upsertCanonical(href: string): void {
 }
 
 export function applyRouteSeo(routePath: string): void {
-  const meta = ROUTE_SEO_MAP[routePath] || ROUTE_SEO_MAP['/'];
-  const fullUrl = `${SITE_URL}${meta.path === '/' ? '/' : meta.path}`;
+  const isNotFound = routePath === '/404';
+  const meta = isNotFound ? NOT_FOUND_SEO : ROUTE_SEO_MAP[routePath] || ROUTE_SEO_MAP['/'];
+  const fullUrl = isNotFound ? window.location.href : `${SITE_URL}${meta.path === '/' ? '/' : meta.path}`;
   const fullImage = `${SITE_URL}${meta.image}`;
 
   document.title = meta.title;
   upsertCanonical(fullUrl);
   upsertMeta('name', 'description', meta.description);
+
+  if (isNotFound) {
+    upsertMeta('name', 'robots', 'noindex, follow');
+  } else {
+    removeMeta('name', 'robots');
+  }
 
   upsertMeta('property', 'og:type', 'website');
   upsertMeta('property', 'og:site_name', SITE_NAME);

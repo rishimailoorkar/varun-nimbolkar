@@ -10,7 +10,7 @@ import { HomeSections } from './components/HomeSections';
 import { SiteFooter } from './components/SiteFooter';
 import { ContactCTA } from './components/ContactCTA';
 import { PagePreloader } from './components/PagePreloader';
-import { applyRouteSeo, ROUTE_SEO_MAP } from './seo';
+import { applyRouteSeo, NOT_FOUND_SEO, ROUTE_SEO_MAP } from './seo';
 import { trackPageView } from './utils/analytics';
 
 const GalleryPage = lazy(() => import('./components/GalleryPage').then((m) => ({ default: m.GalleryPage })));
@@ -19,6 +19,7 @@ const PressPage = lazy(() => import('./components/PressPage').then((m) => ({ def
 const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
 const CollabPage = lazy(() => import('./components/CollabPage').then((m) => ({ default: m.CollabPage })));
 const ContactPage = lazy(() => import('./components/ContactPage').then((m) => ({ default: m.ContactPage })));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 const inverted = location.pathname.startsWith("/color");
 document.documentElement.classList.toggle("color-home", inverted);
@@ -63,6 +64,11 @@ function isPressRoute(pathname: string, hash: string): boolean {
   );
 }
 
+function isHomeRoute(pathname: string): boolean {
+  const p = pathname.toLowerCase();
+  return p === '/' || p === '/index.html' || p === '/color' || p === '/color/';
+}
+
 function resolvePrimaryRoute(pathname: string, hash: string): string {
   if (isCollabRoute(pathname, hash)) return '/collab';
   if (isAboutRoute(pathname, hash)) return '/about';
@@ -70,7 +76,8 @@ function resolvePrimaryRoute(pathname: string, hash: string): string {
   if (pathname.startsWith('/contact') || pathname.startsWith('/book')) return '/contact';
   if (pathname.startsWith('/newmusicplayer') || pathname.startsWith('/music')) return '/music';
   if (isPressRoute(pathname, hash)) return '/press';
-  return '/';
+  if (isHomeRoute(pathname)) return '/';
+  return '/404';
 }
 
 function App() {
@@ -94,8 +101,12 @@ function App() {
 
   useEffect(() => {
     applyRouteSeo(primaryRoute);
-    trackPageView(primaryRoute, (ROUTE_SEO_MAP[primaryRoute] || ROUTE_SEO_MAP['/']).title);
-  }, [primaryRoute]);
+    const title =
+      primaryRoute === '/404'
+        ? NOT_FOUND_SEO.title
+        : (ROUTE_SEO_MAP[primaryRoute] || ROUTE_SEO_MAP['/']).title;
+    trackPageView(primaryRoute === '/404' ? path : primaryRoute, title);
+  }, [primaryRoute, path]);
 
   if (isCollabRoute(path, hash)) return <PagePreloader key="collab"><Suspense fallback={null}><CollabPage/></Suspense></PagePreloader>;
   if (isAboutRoute(path, hash)) return <PagePreloader key="about"><Suspense fallback={null}><AboutPage/></Suspense></PagePreloader>;
@@ -104,9 +115,12 @@ function App() {
   if (path.startsWith("/newmusicplayer")) return <PagePreloader key="newmusicplayer" music><Suspense fallback={null}><MusicPage recordIsland/></Suspense></PagePreloader>;
   if (isPressRoute(path, hash)) return <PagePreloader key="press"><Suspense fallback={null}><PressPage/></Suspense></PagePreloader>;
   if (path.startsWith("/music")) return <PagePreloader key="music" music><Suspense fallback={null}><MusicPage/></Suspense></PagePreloader>;
-  return <PagePreloader key={path}><a className="skip-link" href="#about">Skip to content</a><Navbar/><main id="top"><HeroSection inverted={inverted}/>
-    <HomeSections/>
-    <ContactCTA/>
-  </main><SiteFooter/></PagePreloader>;
+  if (isHomeRoute(path)) {
+    return <PagePreloader key={path}><a className="skip-link" href="#about">Skip to content</a><Navbar/><main id="top"><HeroSection inverted={inverted}/>
+      <HomeSections/>
+      <ContactCTA/>
+    </main><SiteFooter/></PagePreloader>;
+  }
+  return <Suspense fallback={null}><NotFoundPage/></Suspense>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

@@ -4,10 +4,30 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    {
-      "source": "/((?!api/|assets/|images/|audio/|.*\\.[^/]+$).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/color", "destination": "/index.html" },
+    { "source": "/color/:path*", "destination": "/index.html" },
+    { "source": "/about/:path*", "destination": "/about.html" },
+    { "source": "/aboutpage", "destination": "/about.html" },
+    { "source": "/aboutpage/:path*", "destination": "/about.html" },
+    { "source": "/music/:path*", "destination": "/music.html" },
+    { "source": "/newmusicplayer", "destination": "/music.html" },
+    { "source": "/newmusicplayer/:path*", "destination": "/music.html" },
+    { "source": "/gallery/:path*", "destination": "/gallery.html" },
+    { "source": "/collab/:path*", "destination": "/collab.html" },
+    { "source": "/collaborations", "destination": "/collab.html" },
+    { "source": "/collaborations/:path*", "destination": "/collab.html" },
+    { "source": "/collaborations-and-production-work", "destination": "/collab.html" },
+    { "source": "/collaborations-and-production-work/:path*", "destination": "/collab.html" },
+    { "source": "/press/:path*", "destination": "/press.html" },
+    { "source": "/presspage", "destination": "/press.html" },
+    { "source": "/presspage/:path*", "destination": "/press.html" },
+    { "source": "/press-release", "destination": "/press.html" },
+    { "source": "/press-release/:path*", "destination": "/press.html" },
+    { "source": "/press-and-media", "destination": "/press.html" },
+    { "source": "/press-and-media/:path*", "destination": "/press.html" },
+    { "source": "/contact/:path*", "destination": "/contact.html" },
+    { "source": "/book", "destination": "/contact.html" },
+    { "source": "/book/:path*", "destination": "/contact.html" }
   ],
   "headers": [
     {

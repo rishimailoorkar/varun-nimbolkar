@@ -146,6 +146,44 @@ function seoStaticPlugin() {
         }
       }
 
+      // 1b. Generate static 404.html so Vercel returns HTTP 404 with proper noindex metadata
+      const notFoundTitle = escapeHtml('404 — Page Not Found | Varun Nimbolkar');
+      const notFoundDesc = escapeHtml(
+        "The page you're looking for could not be found. Explore Varun Nimbolkar's music, collaborations and work."
+      );
+      let notFoundHtml = baseHtml.replace(/https:\/\/varunnimbolkar\.com/g, SITE_URL);
+      notFoundHtml = replaceTag(notFoundHtml, /<title>[\s\S]*?<\/title>/i, `<title>${notFoundTitle}</title>`);
+      notFoundHtml = replaceTag(
+        notFoundHtml,
+        /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="description" content="${notFoundDesc}" />`
+      );
+      notFoundHtml = replaceTag(
+        notFoundHtml,
+        /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:title" content="${notFoundTitle}" />`
+      );
+      notFoundHtml = replaceTag(
+        notFoundHtml,
+        /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:description" content="${notFoundDesc}" />`
+      );
+      notFoundHtml = replaceTag(
+        notFoundHtml,
+        /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="twitter:title" content="${notFoundTitle}" />`
+      );
+      notFoundHtml = replaceTag(
+        notFoundHtml,
+        /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="twitter:description" content="${notFoundDesc}" />`
+      );
+      notFoundHtml = notFoundHtml.replace(
+        /<\/head>/i,
+        '    <meta name="robots" content="noindex, follow" />\n  </head>'
+      );
+      fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
+
       // 2. Generate sitemap.xml (7 primary public routes only)
       const sitemapXml = [
         '<?xml version="1.0" encoding="UTF-8"?>',
