@@ -20,16 +20,16 @@ export const SITE_URL = (
 export const PRIMARY_SEO_ROUTES: RouteSeo[] = [
   {
     path: '/',
-    title: 'Varun Nimbolkar — Sitarist, Composer & Producer',
+    title: 'Varun Nimbolkar | Composer, Producer & Sitar Player',
     description:
-      'Varun Nimbolkar — sitarist, composer and producer. The tunes where tradition meets genre-defying audacious electronic sounds.',
+      'Varun Nimbolkar is an Indian composer, producer and sitar player blending Hindustani classical traditions with contemporary and electronic sounds.',
     image: '/images/stage-mono.webp',
   },
   {
     path: '/about',
     title: 'About — Varun Nimbolkar',
     description:
-      'Biography, live tours, and stage highlights of Varun Nimbolkar — Indian sitarist, composer, and electronic producer behind The Sitara Devi Project.',
+      'Biography, live tours, and stage highlights of Varun Nimbolkar — Indian composer, producer and sitar player behind The Sitara Devi Project.',
     image: '/images/about/hero-stage.webp',
   },
   {
